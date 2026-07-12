@@ -1,0 +1,645 @@
+/* Thème sombre Streamly — pensé télécommande : zones de focus larges,
+   contrastes lisibles à 3 m, pas d'effets coûteux au paint (pas de blur,
+   pas de box-shadow animée) sur le hardware TV. */
+:root {
+  --bg: #0b0e14;
+  --panel: #131826;
+  --panel-2: #1d2437;
+  --text: #e8ecf5;
+  --muted: #8b93a7;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --danger: #f87171;
+  --ok: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  color: var(--text);
+  font-family: 'LG Smart UI', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  cursor: none; /* app pilotée à la télécommande */
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scène fixe 1920x1080 : scale(1) sur TV, mise à l'échelle en dev.
+   Tout le design est en px "TV". */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ---- Liste virtualisée ---- */
+.vlist {
+  overflow: hidden;
+  position: relative;
+}
+
+.vlist-inner {
+  will-change: transform;
+}
+
+.vgrid-inner {
+  display: grid;
+  column-gap: 4px;
+}
+
+/* ---- Cellule poster (Films / Séries) ---- */
+.poster {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  border: 3px solid transparent;
+}
+
+.poster.is-focused {
+  border-color: var(--accent);
+  background: var(--panel-2);
+}
+
+.poster .art {
+  flex: 1;
+  min-height: 0;
+  border-radius: 10px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+
+.poster .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster .title {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  height: 50px;
+  overflow: hidden;
+}
+
+/* ---- Ligne focalisable générique ---- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 0 20px;
+  margin: 0 8px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  font-size: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.row.is-focused {
+  background: var(--panel-2);
+  border-color: var(--accent);
+}
+
+.row .row-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row .row-count {
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.row .row-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.row .row-logo-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  flex-shrink: 0;
+}
+
+/* ---- Écran de connexion ---- */
+.login {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 760px;
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 56px 64px;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.login-title span {
+  color: var(--accent);
+}
+
+.login-subtitle {
+  margin: 8px 0 40px;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  padding: 6px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: var(--bg);
+  margin-bottom: 32px;
+}
+
+.tabs.is-focused {
+  border-color: var(--accent);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 14px 0;
+  border-radius: 10px;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.tab.is-active {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-size: 20px;
+  color: var(--muted);
+  margin: 0 0 8px 4px;
+}
+
+.field input {
+  width: 100%;
+  height: 68px;
+  background: var(--bg);
+  border: 3px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 26px;
+  padding: 0 20px;
+  outline: none;
+}
+
+.field.is-focused input {
+  border-color: var(--accent);
+}
+
+.login-submit {
+  width: 100%;
+  height: 72px;
+  margin-top: 16px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 600;
+  outline: none;
+}
+
+.login-submit.is-focused {
+  background: var(--accent);
+  border-color: #b09aff;
+}
+
+.login-submit:disabled {
+  opacity: 0.6;
+}
+
+.login-error {
+  min-height: 36px;
+  margin-top: 20px;
+  color: var(--danger);
+  font-size: 22px;
+  text-align: center;
+}
+
+/* ---- Écran chaînes ---- */
+.channels {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.channels-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 96px;
+  padding: 0 48px;
+  flex-shrink: 0;
+}
+
+.channels-header .brand {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.channels-header .brand span {
+  color: var(--accent);
+}
+
+.channels-header .account-name {
+  color: var(--muted);
+  font-size: 24px;
+  flex: 1;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Onglets de section TV / Films / Séries */
+.section-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.section-tabs.is-focused {
+  border-color: var(--accent);
+}
+
+.section-tabs .pill {
+  padding: 10px 28px;
+  border-radius: 10px;
+  font-size: 24px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.section-tabs .pill.is-active {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status-dot.fresh {
+  background: var(--ok);
+}
+
+.status-dot.offline {
+  background: var(--danger);
+}
+
+.status-dot.loading,
+.status-dot.revalidating {
+  background: var(--accent);
+}
+
+.channels-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0 32px;
+  gap: 24px;
+}
+
+.channels-cats {
+  width: 480px;
+  flex-shrink: 0;
+}
+
+.channels-list {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Zone inactive : focus atténué pour montrer où est la télécommande */
+.zone-inactive .row.is-focused {
+  border-color: transparent;
+  background: var(--panel);
+}
+
+.channels-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 88px;
+  padding: 0 48px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 22px;
+}
+
+.channels-footer .now-playing {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* État vide / chargement dans le corps de l'écran (le header reste visible) */
+.channels-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ---- Fiches détail (film / série) ---- */
+.detail {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--bg);
+  display: flex;
+  gap: 56px;
+  padding: 72px 96px;
+}
+
+.detail .poster-large {
+  width: 360px;
+  height: 540px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--panel-2);
+}
+
+.detail .content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail h1 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail .meta-line {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.detail .plot {
+  margin: 26px 0 0;
+  font-size: 24px;
+  line-height: 1.5;
+  max-height: 250px;
+  overflow: hidden;
+}
+
+.detail .credits {
+  margin-top: 18px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.detail .buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding: 0 40px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  background: var(--panel-2);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.btn.is-focused {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Fiche série : en-tête compact + liste d'épisodes */
+.series-detail {
+  flex-direction: column;
+  gap: 32px;
+  padding: 56px 96px;
+}
+
+.series-header {
+  display: flex;
+  gap: 44px;
+}
+
+.series-header .poster-medium {
+  width: 210px;
+  height: 300px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--panel-2);
+}
+
+.series-header .plot-short {
+  max-height: 110px;
+  font-size: 22px;
+}
+
+.season-picker {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  align-self: flex-start;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  background: var(--panel);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.season-picker.is-focused {
+  border-color: var(--accent);
+}
+
+.season-picker .season-count {
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.series-episodes {
+  flex: 1;
+  min-height: 0;
+}
+
+.ep-num {
+  min-width: 76px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---- Player ---- */
+.player {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 10;
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 72px 64px 44px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.player-overlay .num {
+  min-width: 90px;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: right;
+}
+
+.player-overlay img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.player-overlay .meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-overlay .name {
+  font-size: 36px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-overlay .sub {
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.player-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* ---- États pleine page ---- */
+.fullpage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.fullpage .big {
+  font-size: 34px;
+}
+
+.fullpage .hint {
+  color: var(--muted);
+  font-size: 24px;
+}
