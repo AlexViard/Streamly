@@ -1,3 +1,7 @@
+[![CI](https://github.com/AlexViard/Streamly/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexViard/Streamly/actions/workflows/ci.yml)
+
+> Streamly est un lecteur : il ne fournit aucun contenu ni abonnement. Il lit les playlists M3U et les comptes Xtream Codes que vous possédez légalement.
+
 # Streamly
 
 Client IPTV pour LG Smart TV (webOS 6+), pensé pour être nettement plus rapide
